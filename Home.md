@@ -1,1 +1,2 @@
-Welcome to the RoadArchitect wiki!
+# Documentation
+https://github.com/MicroGSD/RoadArchitect/wiki/Documentation
