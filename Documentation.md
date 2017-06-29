@@ -200,9 +200,8 @@ These default materials will be applied by default to their respective generated
 - **Flip Y rotation** Flips the Y rotation of the extrusion object by 180 degrees.
 
 - ![](http://microgsd.com/images/man/extrude.png) = Indicates this is an extrusion object.
-- ![](XXXXXXXXX) = XXXXXXXXXXX
-- ![](XXXXXXXXX) = XXXXXXXXXXX
-- ![](XXXXXXXXX) = XXXXXXXXXXX
-- ![](XXXXXXXXX) = XXXXXXXXXXX
-- ![](XXXXXXXXX) = XXXXXXXXXXX
-- ![](XXXXXXXXX) = XXXXXXXXXXX- ![](XXXXXXXXX) = XXXXXXXXXXX
+- ![](http://microgsd.com/images/man/copy.png) = Duplicates the extrusion object.
+- ![](http://microgsd.com/images/man/refresh.png) = Manually updates the object.
+- ![](http://microgsd.com/images/man/delete.png) = Deletes the extrusion object.
+- ![](http://microgsd.com/images/man/save.png) = Allows saving of this extrusion object via a save dialog. This saved item can then be loaded onto other nodes via the creation wizard.
+- ![](http://microgsd.com/images/man/refresh2.png) = Reset to default value.
