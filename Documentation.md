@@ -166,3 +166,43 @@ These default materials will be applied by default to their respective generated
 **Reset terrain history** Resetting the terrain history will make the road system "forget" all terrain height,detail and tree history.
 
 **WARNING** Only reset the terrain history if you have changed terrain resolution data such as heightmap or detail resolutions. A rare event may occur when editing and compiling this addon's scripts that a terrain history reset may be necessary. Treat this reset as a last resort.
+
+## Node GameObject
+### Node basic options
+![](http://microgsd.com/images/man/Node1.png)
+- **Gizmos** Enable or disable most gizmos for this node. Disable mesh collider gizmos via the unity menu if necessary or desired.
+- **Save group** allows the saving of a group of items for easy replication.
+- **Open wizard** opens the creation wizard, allowing the user to easily create prefabricated bridges, systems, railing, signs and more.
+- **Add custom extrusion object** adds a custom extrusion object to the node.
+- **Add custom edge object** adds a custom edge object to the node.
+- **Statistics** displays general statistics about the node.
+
+### Extrusion objects
+![](http://microgsd.com/images/man/Node-SMM1.png)
+- **Name** The name of the extrusion object.
+- **Prefab** The prefab or FBX file to repeat along the spline.
+- **Prefab start cap** The start cap of the prefab. Please watch all extrusion object tutorial videos for more comprehensive information.
+- **Prefab end cap** The end cap of the prefab. Please watch all extrusion object tutorial videos for more comprehensive information.
+- **Material override** If enabled, instead of using the prefab's material, the extrusion object will use the override materials listed below.
+- **Override mat #1** The first override material.
+- **Override mat #2** The second override material.
+- **Extrusion axis** The axis in which the prefab is extruded, either the X-axis or Z-axis. Please watch all extrusion object tutorial videos for more comprehensive information.
+- **Start param** The start parameter of the extrusion object. Corresponds to the parameter of the spline.
+- **End param** The end parameter of the extrusion object. Corresponds to the parameter of the spline.
+- **Trim start** Trims the start of the extrusion object by one length of the extrusion object.
+- **Trim end** Trims the end of the extrusion object by one length of the extrusion object.
+- **Static**  Marks the created object as static.
+- **Match ground** If enabled, makes the extrusion object hug the terrain, road or whichever object is directly beneath the extrusion object.
+- **Vertex min/max** This value is the threshold in which the start and end vertices are detected on the base prefab. For example, a value of 0.002f (or 2mm) will retrieve the outermost values along the extrusion axis and then reflect inward 2mm and mark all detected vertices and start and end vertices. Please watch all extrusion object tutorial videos for more comprehensive information.
+- **Vertex matching** This value is the allowable error rate when attempting to match mirrored vertices. For example, a value of 0.005f (or 5mm) will allow an error of 5mm in determining matching vertices. Please watch all extrusion object tutorial videos for more comprehensive information.
+- **UV repeat axis** Determines which axis the UV will repeat. This option is typically used in conjunction with the match road definition option.
+- **Match road definition** If enabled, attempts to match the length of the object to the road definition value. This option should only be used for objects without any middle vertices.
+- **Flip Y rotation** Flips the Y rotation of the extrusion object by 180 degrees.
+
+- ![](http://microgsd.com/images/man/extrude.png) = Indicates this is an extrusion object.
+- ![](XXXXXXXXX) = XXXXXXXXXXX
+- ![](XXXXXXXXX) = XXXXXXXXXXX
+- ![](XXXXXXXXX) = XXXXXXXXXXX
+- ![](XXXXXXXXX) = XXXXXXXXXXX
+- ![](XXXXXXXXX) = XXXXXXXXXXX
+- ![](XXXXXXXXX) = XXXXXXXXXXX- ![](XXXXXXXXX) = XXXXXXXXXXX
