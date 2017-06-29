@@ -294,3 +294,86 @@ These default materials will be applied by default to their respective generated
 - **Auto-rotate incoming** Automatically rotates the object 180 degrees around the y-axis if placed on the left side of the road (negative horizontal offset magnitude).
 - **Custom rotation** Rotates the base prefab before edge object repetition takes place.
 - ![](http://microgsd.com/images/man/refresh2.png) = Reset to default value.
+
+## Intersection GameObject
+### Intersection options
+![](http://microgsd.com/images/man/Inter1.png)
+- **Auto-update** Enables or disables auto updating of this intersection when changing options.
+- **Gizmo** Enables or disables most gizmo drawing on all objects related to this intersection.
+- **Intersection turn lane options**
+  - No turn lanes** Creates an intersection with no turn lanes.
+  - Left turn lane only** Creates an intersection with a left turn lane.
+  - Both turn lanes** Creates an intersection with left turn and right turn lanes.
+- **Left yield on green** If checked, replaces the standard 3-light left turn light with a five-light yield on green left turn signal structure and sign.
+- **Street lights** If checked, attaches street lights to each intersection pole. Point lights optional and can be manipulated in the next option segment.
+- **Gray color** If checked, sets the traffic light pole base materials to gray galvanized steel. If unchecked the material used is black metal paint.
+- **Normal pole alignment** Recommended to keep this option on unless abnormal twisting of light objects is occurring. Turn this option off if the roads immediately surrounding your intersection are curved at extreme angles and cause irregular twisting of the traffic light objects. Turning this option off will attempt to align the poles perpendicular to the adjacent relevant road without any part existing over the main intersection bounds.
+- **Point lights** Enabled means that point lights for the traffic lights (and street lights, if enabled) will be turned on. This is accessible via script \"bLightsEnabled\"
+If street pole lights enabled: Street light range, intensity and color: These settings directly correlate to the standard point light settings.
+- **Traffic light scale sensitivity** Increasing this value will increase the scaling sensitivity relative to the size of the intersection. Higher scaling value = bigger traffic lights at further distances. Default value is 170.
+- **Grade correction** If using extreme road grades immediately surrounding the intersection, terrain height matching errors may occur at the point of road expansion leading to the intersection.
+  - Raise this value if you see terrain poking through the road at the road expansion areas.
+  - Lower this value if you are not using road mesh colliders and notice dips at the expansion points.
+  - Default value is 0.375 meters, which is the maximum value for a linear range of 0% to 20% grade.
+  - Recommended to keep grades and angles small leading up to intersections.
+- ![](http://microgsd.com/images/man/refresh2.png) = Reset to default value.
+
+### Intersection materials
+![](http://microgsd.com/images/man/Inter2.png)
+- **Center marker materials** Center marker materials require transparent shaders. Covers the center area of the intersection. Displayed in order #1 on bottom to #4 on top. Combine with transparent shaders which accept shadows to allow for easy marking. Each material added is rendered on top of the previous. Combine with transparent shaders which accept shadows to allow for easy marking.
+- **Exterior fitted marker materials** Fitted marker materials require transparent shaders. Covers the exterior area of the intersection with the UV's stretched to match at a 1:1 ratio. Should be use for intersection markings and any visual effects like dirt. Each material added is rendered on top of the previous. Combine with transparent shaders which accept shadows to allow for easy marking.
+- **Exterior tiled marker materials** Covers the exterior area of the intersection with the UV's tiled matching world coordinates. Tiled and used for road pavement textures. UV coordinates will match up seamlessly with road pavement. Each material added is rendered on top of the previous. Combine with transparent shaders which accept shadows to allow for easy marking.
+- **Lanes marker materials** Covers individual lane sections in the intersection. Used for high-definition line marking. Each material added is rendered on top of the previous. Combine with transparent shaders which accept shadows to allow for easy marking.
+  - **Lane section 0** Left side of the intersection where oncoming traffic travels. Use lane texture which matches the number of lanes used on the road system, with a white left line and a yellow right line.
+  - **Lane section 1** Left turn lane. Use a single lane texture with a yellow left line and a white right line.
+  - **Lane section 2** Right outgoing traffic lane. Use lane texture which matches the number of lanes used on the road system with a white right line.
+  - **Lane section 3** Right turn lane. Use a single lane texture with a white right line.
+- ![](http://microgsd.com/images/man/delete.png) = Deletes the object.
+- ![](http://microgsd.com/images/man/refresh2.png) = Reset to default value.
+
+# Splatmap
+![](http://microgsd.com/images/man/Splatmap.png)
+- **Match resolutions** Select from a pre-populated list of resolutions. This resolution corresponds to the image size of the generated splatmap.
+- **Splat image width & height** Corresponds to the image resolution of the generated splatmap.
+- **Splat foreground** Changes the foreground color which represents the road(s) in the splatmap.
+- **Splat background** Changes the background color which represents the non road covered areas in the splatmap.
+- **Splat width** Changes the width of the road splat. Example: If you wanted a splatmap width of 60 meters surrounding the road, set the value to 60.
+- **Skip bridges** Disables or enables the splat generation of bridge sections.
+- **Skip tunnels** Disables or enables the splat generation of tunnel sections.
+- **Splat a single road**  Enables the selection of a single specific road to splat.
+- **Generate splatmap** Creates the splatmap and prompts where to save the image.
+- ![](http://microgsd.com/images/man/refresh2.png) = Reset to default value.
+
+# Exporting meshes
+
+To export any mesh, utilize the main menu toolbar at "Road Architect" -> "Export".
+
+Utilizes "Exporters by Hrafnkell Freyr Hlooversson" from Unity3D wiki: http://wiki.unity3d.com/index.php?title=ObjExporter.
+
+# Frequently asked questions ( FAQ / F.A.Q. )
+**Why does the information message "Mesh has been leaked X times message" appear in the console occasionally?**
+
+All meshes are getting properly marked for garbage collection but due to the way Unity Editor handles mesh creation and nullification, it may not happen in a predictable fashion. This message is not harmful and you can safely ignore it: The message informs of proper cleanup of a leaked mesh during editor mode and it has zero effect on gameplay modes.
+
+**Some of my roads turn too sharp or bunch up inexplicably.**
+
+Try manipulating the "Spline Magnitude Limit" listed in the terrain options of the "Road Object".
+
+**What builds are supported?**
+
+Windows and Web. Other builds probably work but we don't know.
+
+**Sometimes my 3-way intersection looks wrong, what do I do?**
+Try manually updating the intersection by clicking on the "Update Intersection" button while the intersection gameobject is selected in the hierarchy.
+
+**Why did my terrain history get reset or altered?**
+
+If the terrain history is saved on the disk, the saving scheme uses the scene name, the road name and then the road system name. Don't name your scenes the same name.
+
+**Sometimes when using the road grade enforcement the grade between nodes is higher than the limit, why?**
+
+If you adjust the height of nodes along the spline there is a small chance that the limitation will be exceeded from the adjustment node to the next node. To avoid unintentional rolling changes to the entire road it is advised to manually examine the next node and adjust it's height next.
+
+**My intersection looks messed up, what can I do to fix it?**
+
+Try clicking "Update intersection" in the inspector window while having the intersection selected in the hierarchy.
