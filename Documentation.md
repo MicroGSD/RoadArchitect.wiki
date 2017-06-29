@@ -1,5 +1,3 @@
-TODO: Move http://microgsd.com/Support/RoadArchitectManual.aspx to this Documentation wiki page.
-
 # Quick overview
 _Road Architect's primary game objects_
 
